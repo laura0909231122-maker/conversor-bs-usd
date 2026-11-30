@@ -4,11 +4,45 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clon de Referencia — Conversor Bs/USD</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main>
+  <header>
     <h1>Conversor Bs/USD — Vista de Referencia</h1>
-    <p>Base inicial creada en la carpeta clon/ para el Sprint 1.</p>
+  </header>
+
+  <main>
+    <section aria-label="Conversor de monedas">
+      <form id="converter-form">
+        <label for="amount">Monto</label>
+        <input id="amount" name="amount" type="number" step="any" placeholder="0.00" />
+
+        <label for="from-currency">De</label>
+        <select id="from-currency" name="from-currency">
+          <option value="USD">USD — Dólar estadounidense</option>
+          <option value="VES">VES / Bs — Bolívar</option>
+        </select>
+
+        <button type="button" id="swap-currencies" aria-label="Intercambiar monedas">⇄</button>
+
+        <label for="to-currency">A</label>
+        <select id="to-currency" name="to-currency">
+          <option value="VES">VES / Bs — Bolívar</option>
+          <option value="USD">USD — Dólar estadounidense</option>
+        </select>
+
+        <p id="conversion-result">Resultado: —</p>
+      </form>
+    </section>
+
+    <section aria-label="Histórico de tasas">
+      <h2>Histórico de Tasas</h2>
+      <div id="history-container">
+        <p>Aquí se mostrará el histórico y la gráfica de referencia.</p>
+      </div>
+    </section>
   </main>
+
+  <script src="main.js"></script>
 </body>
 </html>
