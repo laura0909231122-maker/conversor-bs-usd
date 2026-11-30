@@ -45,3 +45,20 @@
 
 ## 3. Capturas de Evidencia
 *(Capturas tomadas en el dispositivo móvil inspeccionando el sitio de referencia).*
+
+---
+
+## 4. Tres Mejoras Frente al Sitio Original y Lighthouse (H1.2 / H1.3)
+
+### Mejoras aplicadas o planteadas en la recreación
+1. **Interfaz limpia sin distracciones ni anuncios pesados:** Se prioriza el formulario de conversión Bs/USD, el intercambio rápido (`⇄`) y el histórico sin bloques saturados.
+2. **Estructura semántica y navegación directa entre vistas:** Se organizan de forma clara las 3 pantallas (`index.html`, `historico.html` y `comparador.html`) con etiquetas semánticas y botones/enlaces accesibles.
+3. **Adaptación responsiva móvil (375 px) y escritorio (1280 px):** Se usa diseño flexible y cuadrícula en escritorio para mantener legibilidad en ambos tamaños de pantalla.
+
+### Puntaje de Lighthouse (Antes vs. Después)
+| Métrica | Sitio original (Antes) | Recreación en `clon/` (Después) |
+| :--- | :---: | :---: |
+| Rendimiento | *(pendiente de medición)* | *(pendiente de medición)* |
+| Accesibilidad | *(pendiente de medición)* | *(pendiente de medición)* |
+| Prácticas recomendadas | *(pendiente de medición)* | *(pendiente de medición)* |
+| SEO | *(pendiente de medición)* | *(pendiente de medición)* |
