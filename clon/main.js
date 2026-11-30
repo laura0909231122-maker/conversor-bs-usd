@@ -39,3 +39,27 @@ swapButton.addEventListener("click", () => {
 amountInput.addEventListener("input", updateConversion);
 fromSelect.addEventListener("change", updateConversion);
 toSelect.addEventListener("change", updateConversion);
+
+const SAMPLE_HISTORY = [
+  { date: "2026-11-27", rate: 44.5 },
+  { date: "2026-11-28", rate: 44.8 },
+  { date: "2026-11-29", rate: SAMPLE_RATE_VES_PER_USD }
+];
+
+const historyContainer = document.getElementById("history-container");
+
+function renderSampleHistory() {
+  if (!historyContainer) return;
+
+  const list = document.createElement("ul");
+  SAMPLE_HISTORY.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = `${item.date}: ${item.rate.toFixed(2)} VES / USD`;
+    list.appendChild(li);
+  });
+
+  historyContainer.innerHTML = "";
+  historyContainer.appendChild(list);
+}
+
+renderSampleHistory();
