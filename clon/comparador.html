@@ -10,7 +10,7 @@
 <body>
   <header>
     <div class="logo-container">
-      <div class="logo-icon">🇻🇪🇺🇸</div>
+      <div class="logo-icon">CB</div>
       <h1 class="app-title">Conversor CB / USD</h1>
     </div>
     <nav>
@@ -24,6 +24,7 @@
   <main>
     <section class="converter-card" style="max-width: 700px;">
       <h2 style="margin-bottom: 1rem; color: var(--text-dark);">Comparador de Tasas de Referencia</h2>
+      <p id="compStatus" style="margin-bottom: 1rem; font-size: 0.9rem; color: #555;">Cargando tasa del día...</p>
       <table style="width: 100%; border-collapse: collapse; text-align: left;">
         <thead>
           <tr style="border-bottom: 2px solid var(--border-color);">
@@ -35,13 +36,13 @@
         <tbody>
           <tr style="border-bottom: 1px solid var(--border-color);">
             <td style="padding: 0.75rem; font-weight: 600;">BCV (Oficial)</td>
-            <td style="padding: 0.75rem; color: var(--primary-purple); font-weight: 700;">60.50</td>
-            <td style="padding: 0.75rem; color: green; font-weight: 600;">Actualizado</td>
+            <td id="bcvRateCell" style="padding: 0.75rem; color: var(--primary-purple); font-weight: 700;">930.00</td>
+            <td id="bcvStatusCell" style="padding: 0.75rem; color: green; font-weight: 600;">Ref. 01/12/2026</td>
           </tr>
           <tr>
-            <td style="padding: 0.75rem; font-weight: 600;">Paralelo / Promedio</td>
-            <td style="padding: 0.75rem; color: var(--secondary-pink); font-weight: 700;">64.20</td>
-            <td style="padding: 0.75rem; color: green; font-weight: 600;">Actualizado</td>
+            <td style="padding: 0.75rem; font-weight: 600;">Referencia / Promedio</td>
+            <td id="altRateCell" style="padding: 0.75rem; color: var(--secondary-pink); font-weight: 700;">1002.56</td>
+            <td id="altStatusCell" style="padding: 0.75rem; color: green; font-weight: 600;">Ref. 01/12/2026</td>
           </tr>
         </tbody>
       </table>
@@ -50,5 +51,34 @@
   <footer>
     <p>&copy; 2026 Conversor CB / USD - Laura Camacho</p>
   </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const bcvCell = document.getElementById("bcvRateCell");
+      const altCell = document.getElementById("altRateCell");
+      const bcvStatus = document.getElementById("bcvStatusCell");
+      const altStatus = document.getElementById("altStatusCell");
+      const compStatus = document.getElementById("compStatus");
+
+      try {
+        const res = await fetch("https://ve.dolarapi.com/v1/dolares");
+        if (res.ok) {
+          const list = await res.json();
+          const oficial = Array.isArray(list) ? list.find(x => x.fuente === "oficial") : null;
+          const paralelo = Array.isArray(list) ? list.find(x => x.fuente === "paralelo") : null;
+          if (oficial && oficial.promedio) {
+            bcvCell.textContent = Number(oficial.promedio).toFixed(2);
+            bcvStatus.textContent = "En vivo";
+          }
+          if (paralelo && paralelo.promedio) {
+            altCell.textContent = Number(paralelo.promedio).toFixed(2);
+            altStatus.textContent = "En vivo";
+          }
+          compStatus.textContent = "Tasas sincronizadas con la API en vivo.";
+          return;
+        }
+      } catch (e) {}
+      compStatus.textContent = "Mostrando referencia de respaldo (01/12/2026).";
+    });
+  </script>
 </body>
 </html>
