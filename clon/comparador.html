@@ -1,33 +1,54 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comparador de Tasas — Bolívares al Día</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comparador de fuentes de tasas de cambio Bs/USD.">
+  <title>Conversor Bs/USD - Comparador</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Bolívares al Día — Comparador</h1>
-    <nav aria-label="Navegación principal">
-      <a href="index.html">Conversor</a>
-      <a href="historico.html">Histórico</a>
-      <a href="comparador.html" aria-current="page">Comparador</a>
+    <div class="logo-container">
+      <div class="logo-icon">🇻🇪🇺🇸</div>
+      <h1 class="app-title">Conversor CB / USD</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Conversor</a></li>
+        <li><a href="historico.html">Histórico</a></li>
+        <li><a href="comparador.html" class="active">Comparador</a></li>
+      </ul>
     </nav>
   </header>
-
   <main>
-    <section aria-label="Comparación entre fechas">
-      <h2>Comparar Fechas de Referencia</h2>
-      <p>Compara una cotización inicial frente a una tasa posterior para ver la variación en bolívares.</p>
-      <div id="comparator-summary">
-        <p>Tasa base (2026-11-27): 44.50 VES / USD</p>
-        <p>Tasa actual (2026-11-29): 45.00 VES / USD</p>
-        <p>Variación: +0.50 VES (+1.12%)</p>
-      </div>
+    <section class="converter-card" style="max-width: 700px;">
+      <h2 style="margin-bottom: 1rem; color: var(--text-dark);">Comparador de Tasas de Referencia</h2>
+      <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+          <tr style="border-bottom: 2px solid var(--border-color);">
+            <th style="padding: 0.75rem;">Fuente</th>
+            <th style="padding: 0.75rem;">Tasa (VES)</th>
+            <th style="padding: 0.75rem;">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid var(--border-color);">
+            <td style="padding: 0.75rem; font-weight: 600;">BCV (Oficial)</td>
+            <td style="padding: 0.75rem; color: var(--primary-purple); font-weight: 700;">60.50</td>
+            <td style="padding: 0.75rem; color: green; font-weight: 600;">Actualizado</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem; font-weight: 600;">Paralelo / Promedio</td>
+            <td style="padding: 0.75rem; color: var(--secondary-pink); font-weight: 700;">64.20</td>
+            <td style="padding: 0.75rem; color: green; font-weight: 600;">Actualizado</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
   </main>
-
-  <script src="main.js"></script>
+  <footer>
+    <p>&copy; 2026 Conversor CB / USD - Laura Camacho</p>
+  </footer>
 </body>
 </html>

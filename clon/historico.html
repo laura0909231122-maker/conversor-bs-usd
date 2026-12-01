@@ -1,30 +1,40 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Histórico de Tasas — Bolívares al Día</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Histórico de tasas de cambio Bs/USD con gráfico.">
+  <title>Conversor Bs/USD - Histórico</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Bolívares al Día — Histórico</h1>
-    <nav aria-label="Navegación principal">
-      <a href="index.html">Conversor</a>
-      <a href="historico.html" aria-current="page">Histórico</a>
-      <a href="comparador.html">Comparador</a>
+    <div class="logo-container">
+      <div class="logo-icon">🇻🇪🇺🇸</div>
+      <h1 class="app-title">Conversor CB / USD</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Conversor</a></li>
+        <li><a href="historico.html" class="active">Histórico</a></li>
+        <li><a href="comparador.html">Comparador</a></li>
+      </ul>
     </nav>
   </header>
-
   <main>
-    <section aria-label="Serie histórica de tasas">
-      <h2>Evolución Reciente (USD / VES)</h2>
-      <div id="history-container">
-        <p>Cargando histórico de referencia...</p>
+    <section class="converter-card" style="max-width: 800px;">
+      <h2 style="margin-bottom: 1rem; color: var(--text-dark);">Histórico de Cotizaciones</h2>
+      <div style="background: white; border: 2px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+        <svg viewBox="0 0 500 150" style="width: 100%; height: auto;">
+          <polyline fill="none" stroke="var(--secondary-pink)" stroke-width="4" points="0,120 100,100 200,80 300,90 400,40 500,20" />
+          <circle cx="500" cy="20" r="6" fill="var(--primary-purple)" />
+        </svg>
+        <p style="margin-top: 0.5rem; font-weight: 600; color: var(--text-muted);">Tendencia de Tasa Bs/USD (Últimos 30 días)</p>
       </div>
     </section>
   </main>
-
-  <script src="main.js"></script>
+  <footer>
+    <p>&copy; 2026 Conversor CB / USD - Laura Camacho</p>
+  </footer>
 </body>
 </html>
