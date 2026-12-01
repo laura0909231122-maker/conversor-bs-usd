@@ -62,3 +62,23 @@
 | Accesibilidad | *(pendiente de medición)* | *(pendiente de medición)* |
 | Prácticas recomendadas | *(pendiente de medición)* | *(pendiente de medición)* |
 | SEO | *(pendiente de medición)* | *(pendiente de medición)* |
+
+## Ingeniería Inversa, Mejoras y Evidencias (Sprint 1)
+
+### 1. Análisis de Ingeniería Inversa (Referencia vs. Recreación)
+- **Flujo principal de conversión:** En calculadoras de divisas tipo XE, el usuario ingresa un monto, selecciona el par/dirección de conversión y obtiene el resultado inmediato junto con la tasa de referencia vigente. En `clon/` se replicó este flujo en `index.html` con `style.css` y `main.js` usando HTML, CSS y JavaScript puro.
+- **Vistas complementarias:** Además de la pantalla principal de conversión, se estructuraron vistas dedicadas para consultar el comportamiento reciente (`historico.html`) y comparar fuentes de referencia (`comparador.html`), manteniendo una navegación consistente entre las tres pantallas.
+- **Resiliencia ante datos externos:** Para evitar que la interfaz quede vacía o con valores obsoletos si falla la red o la API, se combinó la consulta dinámica con un respaldo local actualizado a diciembre de 2026.
+
+### 2. Mejoras Implementadas en `clon/`
+1. **Identidad visual y contraste:** Se aplicó la paleta morada y rosada con el logo de iniciales `CB / USD` y títulos en negro para mejorar la legibilidad y el contraste en pantalla.
+2. **Búsqueda y filtrado de dirección/moneda:** Se incorporó un campo de filtro rápido vinculado al menú desplegable para localizar más fácil las opciones de conversión.
+3. **Actualización de tasa y monto inicial:** Se conectó la consulta en vivo con respaldo de referencia actual y se ajustó el valor inicial del monto para facilitar las pruebas desde el primer segundo.
+
+### 3. Evidencias Visuales (Vista Móvil)
+
+| Vista | Captura de Evidencia |
+| :--- | :--- |
+| **Conversor** | ![Vista Conversor](evidencias/conversor-movil.jpg) |
+| **Histórico** | ![Vista Histórico](evidencias/historico-movil.jpg) |
+| **Comparador** | ![Vista Comparador](evidencias/comparador-movil.jpg) |
