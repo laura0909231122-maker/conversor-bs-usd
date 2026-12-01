@@ -1,4 +1,4 @@
-# PRD - Conversor Bs/USD con histórico
+# PRD - 02
 
 > Documento de requisitos del producto (Product Requirements Document).
 > Actualizado en el Sprint 1 (historia H0.3 / modelo de datos inicial) para revisión en Issue y Pull Request.
@@ -7,9 +7,9 @@
 | Campo | Valor |
 | --- | --- |
 | Alumno | Laura Camacho |
-| Proyecto n.º | Conversor Bs/USD con histórico |
+| Proyecto n.º | 02 |
 | Sitio de referencia | XE / conversor histórico de divisas |
-| Compañero revisor | Por asignar en GitHub |
+| Compañero revisor | Gerar212 |
 | URL desplegada | (se completa en el Sprint 5) |
 
 ## 1. Problema
@@ -94,3 +94,64 @@ erDiagram
     }
 
 git status -s
+
+---
+
+## 9. Reto técnico distintivo
+
+El reto técnico del **Conversor Bs/USD con histórico** consiste en representar gráficamente series temporales de tasas (VES / USD) mediante HTML5 Canvas o SVG e implementar a mano búsqueda binaria sobre arreglos ordenados por fecha para consultar cotizaciones históricas con rapidez sin bloquear la interfaz.
+
+---
+
+## 10. Riesgos y preguntas abiertas
+
+- **Disponibilidad de datos de referencia:** Dependencia de la fuente de cotizaciones históricas y cambios en su formato.
+- **Fluidez en la interfaz:** Evitar bloqueos al renderizar gráficos o procesar series amplias en el navegador.
+- **Fechas sin cotización:** Definir cómo responder cuando una fecha solicitada corresponde a un día sin tasa publicada.
+- **Precisión numérica:** Evitar errores de redondeo al calcular montos en bolívares y dólares.
+
+---
+
+## Modelo de datos inicial (Detallado)
+
+Para soportar los requisitos funcionales del conversor histórico, se define un modelo relacional inicial orientado a PostgreSQL (sujeto a ajustes en los próximos Sprints).
+
+### Entidades principales
+
+| Entidad | Campos principales |
+| :--- | :--- |
+| **EXCHANGE_RATE** | `id` (PK), `date` (date, UK), `rate_usd_ves` (numeric), `source` (varchar), `created_at` (timestamptz) |
+| **CONVERSION_RECORD** | `id` (PK), `rate_id` (FK), `direction` (text), `amount_input` (numeric), `amount_output` (numeric), `target_date` (date), `created_at` (timestamptz) |
+
+### Relaciones entre las entidades
+
+1. **EXCHANGE_RATE 1:N CONVERSION_RECORD:** Una tasa de referencia puede usarse en uno o varios registros de conversión.
+
+### Diccionario de Claves
+
+- **PK (Clave primaria):** Identifica de forma única cada fila (`id`).
+- **FK (Foreign Key):** Vincula cada conversión (`CONVERSION_RECORD.rate_id`) con la tasa (`EXCHANGE_RATE.id`).
+- **UK (Clave única):** Evita duplicar la tasa para una misma fecha (`date`).
+
+### Diagrama Entidad-Relación (ER)
+
+```mermaid
+erDiagram
+    EXCHANGE_RATE {
+        int id PK
+        date date UK
+        numeric rate_usd_ves
+        string source
+        timestamptz created_at
+    }
+    CONVERSION_RECORD {
+        int id PK
+        int rate_id FK
+        string direction
+        numeric amount_input
+        numeric amount_output
+        date target_date
+        timestamptz created_at
+    }
+    EXCHANGE_RATE ||--o{ CONVERSION_RECORD : "aplica_en"
+"
