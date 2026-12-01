@@ -56,7 +56,22 @@ Permitir que un usuario calcule una conversión entre Bs y USD y consulte el his
 
 ## 8. Modelo de datos
 
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones para el conversor Bs/USD con histórico.
+Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones. GitHub dibuja diagramas Mermaid; aquí está el modelo adaptado al conversor Bs/USD con histórico:
+
+### Modelo de datos inicial
+
+Para dar soporte a los requisitos funcionales (RF-01 a RF-06), se ha diseñado un modelo de datos relacional inicial orientado a PostgreSQL.
+
+### Entidades principales
+
+| Entidad | Campos principales |
+| :--- | :--- |
+| **EXCHANGE_RATE** | `id` (PK), `rate_date` (date, UK), `rate_usd_ves` (numeric), `source` (text), `created_at` (timestamptz) |
+| **CONVERSION_RECORD** | `id` (PK), `rate_id` (FK), `direction` (text), `amount_input` (numeric), `amount_output` (numeric), `target_date` (date), `created_at` (timestamptz) |
+
+### Relaciones entre las entidades
+
+1. **EXCHANGE_RATE 1:N CONVERSION_RECORD:** Una tasa de cambio de referencia puede ser utilizada en múltiples registros de conversión realizados por los usuarios.
 
 ### Diccionario de Claves
 
