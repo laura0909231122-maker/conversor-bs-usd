@@ -1,87 +1,88 @@
-‎# PRD — Conversor Bs/USD con histórico
+# PRD — Conversor Bs/USD con histórico
+
+> Documento de requisitos del producto (Product Requirements Document).
+> Actualizado en el Sprint 1 (historia H0.3 / modelo de datos inicial) para revisión en Issue y Pull Request.
+> Cada requisito funcional (RF) se convierte en un Issue con la plantilla "Historia de usuario".
+
+| Campo | Valor |
+| :--- | :--- |
+| Alumno | Laura Camacho |
+| Proyecto n.° | 02 |
+| Sitio de referencia | XE / conversor histórico de divisas |
+| Compañero revisor | Gerar212 |
+| URL desplegada | (se completa en el Sprint 5) |
+
+## 1. Problema
+
+Convertir montos entre bolívares (Bs) y dólares estadounidenses (USD) consultando tasas históricas por fecha suele ser lento, confuso o poco claro cuando se revisan cambios en el tiempo o se necesitan cálculos repetidos. Esto afecta a personas, estudiantes, emprendedores y comercios que cotizan o registran montos en ambas monedas desde su teléfono o computadora y quieren ver tanto la conversión actual como el historial de tasas y cálculos sin perder trazabilidad.
+
+## 2. Usuarios
+
+- **Usuario principal:** Persona, estudiante o emprendedor que necesita convertir montos entre Bs y USD y consultar tasas o cálculos históricos de forma rápida desde su teléfono o computadora.
+- **Usuario secundario:** Persona que revisa o compara registros de conversiones y variaciones históricas de tasa entre fechas para organizar presupuestos o notas.
+
+## 3. Objetivo y métrica de éxito
+
+Permitir que un usuario calcule una conversión entre Bs y USD y consulte el historial de tasas o registros en menos de 10 segundos, con interfaz clara y sin errores en consola.
+
+## 4. Alcance del MVP
+
+1. Conversión rápida de monto de Bs a USD y de USD a Bs usando una tasa de referencia.
+2. Consulta de historial de tasas de cambio registradas por fecha.
+3. Comparación o registro simple de variaciones entre dos fechas de referencia.
+4. Interfaz responsiva probada en 375 px (móvil) y 1280 px (escritorio).
+
+## 5. Requisitos funcionales
+
+- **RF-01 (Conversión de moneda):** El sistema debe permitir ingresar un monto y calcular la conversión entre Bs y USD utilizando la tasa seleccionada.
+- **RF-02 (Intercambio de sentido):** El usuario debe poder invertir el sentido de conversión (Bs a USD / USD a Bs) mediante un botón dedicado.
+- **RF-03 (Consulta de histórico):** El sistema debe mostrar una lista o tabla de tasas históricas por fecha.
+- **RF-04 (Comparador de tasas):** El usuario debe poder comparar la variación entre una tasa inicial y una posterior.
+- **RF-05 (Visualización de tendencia):** El sistema debe mostrar la evolución de la tasa en una vista dedicada.
+- **RF-06 (Persistencia local):** El sistema debe conservar las preferencias básicas o registros de sesión para consultas rápidas.
+
+## 6. Historias de usuario
+
+- **HU-01:** Como usuario, quiero ingresar un monto para obtener su conversión en la otra moneda.
+- **HU-02:** Como usuario, quiero presionar un botón de intercambio para cambiar la dirección de conversión de forma inmediata.
+- **HU-03:** Como usuario, quiero consultar el historial de cotizaciones para entender la variación del bolívar frente al dólar.
+
+## 7. Requisitos no funcionales
+
+- Responsivo, móvil primero (375 px y 1280 px).
+- Lighthouse >= 90 en Accesibilidad y Buenas prácticas.
+- 0 errores en la consola del navegador.
+- Funciona con 10.000 registros sin congelar.
+
+## 8. Modelo de datos
+
+Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones. GitHub dibuja diagramas Mermaid; edita este ejemplo:
+
+```mermaid
+erDiagram
+    EXCHANGE_RATE {
+        int id PK
+        date rate_date UK
+        numeric rate_usd_ves
+        text source
+        timestamptz created_at
+    }
+    CONVERSION_RECORD {
+        int id PK
+        int rate_id FK
+        text direction
+        numeric amount_input
+        numeric amount_output
+        date target_date
+        timestamptz created_at
+    }
+    EXCHANGE_RATE ||--o{ CONVERSION_RECORD : registra
+‎## 9. Reto técnico distintivo
 ‎
-‎> Documento de requisitos del producto (Product Requirements Document).
-‎> Actualizado en el Sprint 1 (historia H0.3 / modelo de datos inicial) para revisión en Issue y Pull Request.
-‎> Cada requisito funcional (RF) se convierte en un Issue con la plantilla "Historia de usuario".
-‎
-‎| Campo | Valor |
-‎| :--- | :--- |
-‎| Alumno | Laura Camacho |
-‎| Proyecto n.° | 02 |
-‎| Sitio de referencia | XE / conversor histórico de divisas |
-‎| Compañero revisor | Gerar212 |
-‎| URL desplegada | (se completa en el Sprint 5) |
-‎
-‎## 1. Problema
-‎
-‎Convertir montos entre bolívares (Bs) y dólares estadounidenses (USD) consultando tasas históricas por fecha suele ser lento, confuso o poco claro cuando se revisan cambios en el tiempo o se necesitan cálculos repetidos. Esto afecta a personas, estudiantes, emprendedores y comercios que cotizan o registran montos en ambas monedas desde su teléfono o computadora y quieren ver tanto la conversión actual como el historial de tasas y cálculos sin perder trazabilidad.
-‎
-‎## 2. Usuarios
-‎
-‎- **Usuario principal:** Persona, estudiante o emprendedor que necesita convertir montos entre Bs y USD y consultar tasas o cálculos históricos de forma rápida desde su teléfono o computadora.
-‎- **Usuario secundario:** Persona que revisa o compara registros de conversiones y variaciones históricas de tasa entre fechas para organizar presupuestos o notas.
-‎
-‎## 3. Objetivo y métrica de éxito
-‎
-‎Permitir que un usuario calcule una conversión entre Bs y USD y consulte el historial de tasas o registros en menos de 10 segundos, con interfaz clara y sin errores en consola.
-‎
-‎## 4. Alcance del MVP
-‎
-‎1. Conversión rápida de monto de Bs a USD y de USD a Bs usando una tasa de referencia.
-‎2. Consulta de historial de tasas de cambio registradas por fecha.
-‎3. Comparación o registro simple de variaciones entre dos fechas de referencia.
-‎4. Interfaz responsiva probada en 375 px (móvil) y 1280 px (escritorio).
-‎
-‎## 5. Requisitos funcionales
-‎
-‎- **RF-01 (Conversión de moneda):** El sistema debe permitir ingresar un monto y calcular la conversión entre Bs y USD utilizando la tasa seleccionada.
-‎- **RF-02 (Intercambio de sentido):** El usuario debe poder invertir el sentido de conversión (Bs a USD / USD a Bs) mediante un botón dedicado.
-‎- **RF-03 (Consulta de histórico):** El sistema debe mostrar una lista o tabla de tasas históricas por fecha.
-‎- **RF-04 (Comparador de tasas):** El usuario debe poder comparar la variación entre una tasa inicial y una posterior.
-‎- **RF-05 (Visualización de tendencia):** El sistema debe mostrar la evolución de la tasa en una vista dedicada.
-‎- **RF-06 (Persistencia local):** El sistema debe conservar las preferencias básicas o registros de sesión para consultas rápidas.
-‎
-‎## 6. Historias de usuario
-‎
-‎- **HU-01:** Como usuario, quiero ingresar un monto para obtener su conversión en la otra moneda.
-‎- **HU-02:** Como usuario, quiero presionar un botón de intercambio para cambiar la dirección de conversión de forma inmediata.
-‎- **HU-03:** Como usuario, quiero consultar el historial de cotizaciones para entender la variación del bolívar frente al dólar.
-‎
-‎## 7. Requisitos no funcionales
-‎
-‎- Responsivo, móvil primero (375 px y 1280 px).
-‎- Lighthouse >= 90 en Accesibilidad y Buenas prácticas.
-‎- 0 errores en la consola del navegador.
-‎- Funciona con 10.000 registros sin congelar.
-‎
-‎## 8. Modelo de datos
-‎
-‎Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones. GitHub dibuja diagramas Mermaid; edita este ejemplo:
-‎
-‎```mermaid
-‎erDiagram
-‎    EXCHANGE_RATE {
-‎        int id PK
-‎        date rate_date UK
-‎        numeric rate_usd_ves
-‎        text source
-‎        timestamptz created_at
-‎    }
-‎    CONVERSION_RECORD {
-‎        int id PK
-‎        int rate_id FK
-‎        text direction
-‎        numeric amount_input
-‎        numeric amount_output
-‎        date target_date
-‎        timestamptz created_at
-‎    }
-‎    EXCHANGE_RATE ||--o{ CONVERSION_RECORD : registra
-‎
-‎9. Reto técnico distintivo
 ‎El reto técnico consiste en graficar series históricas de tasas (VES / USD) mediante HTML5 Canvas o SVG e implementar a mano búsqueda binaria sobre arreglos ordenados por fecha para consultar cotizaciones históricas en tiempo real sin congelar la interfaz. Se resolverá estructurando las tasas por fecha y verificando la precisión de los cálculos y la fluidez del renderizado.
 ‎
-‎10. Riesgos y preguntas abiertas
+‎## 10. Riesgos y preguntas abiertas
+‎
 ‎Fallas o inconsistencias en la fuente de datos de tasas históricas.
 ‎
 ‎Dificultades o bloqueos al procesar o graficar series amplias de datos en la interfaz.
@@ -92,7 +93,7 @@
 ‎
 ‎Determinar las validaciones requeridas para montos negativos, vacíos o no numéricos.
 ‎
-‎###Modelo de datos inicial
+‎### Modelo de datos inicial
 ‎
 ‎Para dar soporte a los requisitos funcionales (RF-01 a RF-06), se ha diseñado un modelo de datos relacional inicial orientado a PostgreSQL.
 ‎
