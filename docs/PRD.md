@@ -1,13 +1,13 @@
-# PRD - 02
+# PRD — Conversor Bs/USD con histórico
 
 > Documento de requisitos del producto (Product Requirements Document).
 > Actualizado en el Sprint 1 (historia H0.3 / modelo de datos inicial) para revisión en Issue y Pull Request.
 > Cada requisito funcional (RF) se convierte en un Issue con la plantilla "Historia de usuario".
 
 | Campo | Valor |
-| --- | --- |
+| :--- | :--- |
 | Alumno | Laura Camacho |
-| Proyecto n.º | 02 |
+| Proyecto n.° | 02 |
 | Sitio de referencia | XE / conversor histórico de divisas |
 | Compañero revisor | Gerar212 |
 | URL desplegada | (se completa en el Sprint 5) |
@@ -28,93 +28,35 @@ Permitir que un usuario calcule una conversión entre Bs y USD y consulte el his
 ## 4. Alcance del MVP
 
 1. Conversión rápida de monto de Bs a USD y de USD a Bs usando una tasa de referencia.
-2. Consulta de tasa y registros históricos filtrados o buscados por fecha.
-3. Registro y listado del historial de conversiones realizadas por el usuario.
-4. Visualización gráfica o resumen de la evolución histórica de la tasa.
-5. Búsqueda y ordenamiento ágil sobre los registros históricos disponibles.
+2. Consulta de historial de tasas de cambio registradas por fecha.
+3. Comparación o registro simple de variaciones entre dos fechas de referencia.
+4. Interfaz responsiva probada en 375 px (móvil) y 1280 px (escritorio).
 
-### Funcionalidades -> carpetas de `src/` (screaming architecture)
+## 5. Requisitos funcionales
 
-Cada funcionalidad del alcance será una carpeta en `src/`. Nómbralas en inglés y en plural.
+- **RF-01 (Conversión de moneda):** El sistema debe permitir ingresar un monto y calcular la conversión entre Bs y USD utilizando la tasa seleccionada.
+- **RF-02 (Intercambio de sentido):** El usuario debe poder invertir el sentido de conversión (Bs a USD / USD a Bs) mediante un botón dedicado.
+- **RF-03 (Consulta de histórico):** El sistema debe mostrar una lista o tabla de tasas históricas por fecha.
+- **RF-04 (Comparador de tasas):** El usuario debe poder comparar la variación entre una tasa inicial y una posterior.
+- **RF-05 (Visualización de tendencia):** El sistema debe mostrar la evolución de la tasa en una vista dedicada.
+- **RF-06 (Persistencia local):** El sistema debe conservar las preferencias básicas o registros de sesión para consultas rápidas.
 
-| Funcionalidad | Carpeta |
-| --- | --- |
-| Conversión de monedas | `src/conversions` |
-| Tasas históricas | `src/rates` |
-| Historial de registros | `src/history` |
-| Gráfica e historial visual | `src/charts` |
+## 6. Historias de usuario
 
-## 5. Fuera de alcance
-
-Lo que NO vas a construir.
-
-- Pasarela de pagos reales o cobros con tarjeta.
-- Autenticación compleja con roles avanzados o recuperación de contraseñas.
-- Scraper en tiempo real dependiente de servicios externos bloqueados o cuentas privadas.
-- Aplicación nativa separada para iOS o Android (se trabaja como aplicación web responsiva).
-
-## 6. Requisitos funcionales
-
-| ID | Requisito | Prioridad (alta, media, baja) |
-| --- | --- | --- |
-| RF-01 | Convertir un monto numérico entre Bs y USD mostrando el resultado calculado y la tasa aplicada. | alta |
-| RF-02 | Consultar o buscar tasas históricas por fecha y visualizar su evolución en el tiempo. | alta |
-| RF-03 | Guardar y listar el historial de conversiones con fecha, monto origen, monto convertido y tasa. | media |
-| RF-04 | Ordenar y filtrar los registros históricos de forma rápida sin congelar la interfaz. | media |
+- **HU-01:** Como usuario, quiero ingresar un monto para obtener su conversión en la otra moneda.
+- **HU-02:** Como usuario, quiero presionar un botón de intercambio para cambiar la dirección de conversión de forma inmediata.
+- **HU-03:** Como usuario, quiero consultar el historial de cotizaciones para entender la variación del bolívar frente al dólar.
 
 ## 7. Requisitos no funcionales
 
-- Responsive, móvil primero (375 px y 1280 px).
+- Responsivo, móvil primero (375 px y 1280 px).
 - Lighthouse >= 90 en Accesibilidad y Buenas prácticas.
 - 0 errores en la consola del navegador.
-- Funciona con 10.000 registros sin congelarse.
+- Funciona con 10.000 registros sin congelar.
 
-## 8. Modelo de datos
+## 8. Modelo de datos inicial
 
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-
-```mermaid
-erDiagram
-    EXCHANGE_RATE ||--o{ CONVERSION_RECORD : aplica_en
-    EXCHANGE_RATE {
-        int id PK
-        date rate_date UK
-        numeric rate_bs_per_usd
-        text source
-        timestamptz created_at
-    }
-    CONVERSION_RECORD {
-        int id PK
-        int rate_id FK
-        text direction
-        numeric amount_input
-        numeric amount_output
-        date target_date
-        timestamptz created_at
-    }
-
-git status -s
-
----
-
-## 9. Reto técnico distintivo
-
-El reto técnico del **Conversor Bs/USD con histórico** consiste en representar gráficamente series temporales de tasas (VES / USD) mediante HTML5 Canvas o SVG e implementar a mano búsqueda binaria sobre arreglos ordenados por fecha para consultar cotizaciones históricas con rapidez sin bloquear la interfaz.
-
----
-
-## 10. Riesgos y preguntas abiertas
-
-- **Disponibilidad de datos de referencia:** Dependencia de la fuente de cotizaciones históricas y cambios en su formato.
-- **Fluidez en la interfaz:** Evitar bloqueos al renderizar gráficos o procesar series amplias en el navegador.
-- **Fechas sin cotización:** Definir cómo responder cuando una fecha solicitada corresponde a un día sin tasa publicada.
-- **Precisión numérica:** Evitar errores de redondeo al calcular montos en bolívares y dólares.
-
----
-
-## Modelo de datos inicial (Detallado)
-
-Para soportar los requisitos funcionales del conversor histórico, se define un modelo relacional inicial orientado a PostgreSQL (sujeto a ajustes en los próximos Sprints).
+Para dar soporte a los requisitos funcionales (RF-01 a RF-06), se ha diseñado un modelo de datos relacional inicial orientado a PostgreSQL.
 
 ### Entidades principales
 
@@ -125,13 +67,13 @@ Para soportar los requisitos funcionales del conversor histórico, se define un 
 
 ### Relaciones entre las entidades
 
-1. **EXCHANGE_RATE 1:N CONVERSION_RECORD:** Una tasa de referencia puede usarse en uno o varios registros de conversión.
+1. **EXCHANGE_RATE 1:N CONVERSION_RECORD:** Una tasa de cambio de referencia puede ser utilizada en múltiples registros de conversión realizados por los usuarios.
 
 ### Diccionario de Claves
 
-- **PK (Clave primaria):** Identifica de forma única cada fila (`id`).
-- **FK (Foreign Key):** Vincula cada conversión (`CONVERSION_RECORD.rate_id`) con la tasa (`EXCHANGE_RATE.id`).
-- **UK (Clave única):** Evita duplicar la tasa para una misma fecha (`date`).
+- **PK (Clave primaria):** Identifica de manera única cada registro (`id`).
+- **FK (Foreign Key):** Relaciona la tabla de conversiones con la tasa de referencia correspondiente (`rate_id`).
+- **UK (Clave única):** Garantiza que no se repitan tasas para una misma fecha (`date`).
 
 ### Diagrama Entidad-Relación (ER)
 
@@ -154,4 +96,3 @@ erDiagram
         timestamptz created_at
     }
     EXCHANGE_RATE ||--o{ CONVERSION_RECORD : "aplica_en"
-"
