@@ -56,7 +56,15 @@ Permitir que un usuario calcule una conversión entre Bs y USD y consulte el his
 
 ## 8. Modelo de datos
 
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones. GitHub dibuja diagramas Mermaid; edita este ejemplo:
+Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones para el conversor Bs/USD con histórico.
+
+### Diccionario de Claves
+
+- **PK (Identificador de tasa o conversión):** Identifica de forma única cada cotización (`EXCHANGE_RATE.id`) o cada cálculo guardado (`CONVERSION_RECORD.id`).
+- **FK (Referencia a la tasa aplicada):** Vincula cada cálculo de conversión (`CONVERSION_RECORD.rate_id`) con la cotización Bs/USD usada (`EXCHANGE_RATE.id`).
+- **UK (Fecha única de cotización):** Evita duplicar la tasa de cambio `rate_usd_ves` para una misma fecha (`rate_date`).
+
+### Diagrama Entidad-Relación (ER)
 
 ```mermaid
 erDiagram
@@ -77,64 +85,16 @@ erDiagram
         timestamptz created_at
     }
     EXCHANGE_RATE ||--o{ CONVERSION_RECORD : registra
-‎## 9. Reto técnico distintivo
-‎
-‎El reto técnico consiste en graficar series históricas de tasas (VES / USD) mediante HTML5 Canvas o SVG e implementar a mano búsqueda binaria sobre arreglos ordenados por fecha para consultar cotizaciones históricas en tiempo real sin congelar la interfaz. Se resolverá estructurando las tasas por fecha y verificando la precisión de los cálculos y la fluidez del renderizado.
-‎
-‎## 10. Riesgos y preguntas abiertas
-‎
-‎Fallas o inconsistencias en la fuente de datos de tasas históricas.
-‎
-‎Dificultades o bloqueos al procesar o graficar series amplias de datos en la interfaz.
-‎
-‎Riesgo de errores de redondeo al calcular montos en bolívares y dólares con tipos flotantes.
-‎
-‎Definir cómo se manejará la consulta de tasas cuando la fecha seleccionada no tenga registro publicado.
-‎
-‎Determinar las validaciones requeridas para montos negativos, vacíos o no numéricos.
-‎
-‎### Modelo de datos inicial
-‎
-‎Para dar soporte a los requisitos funcionales (RF-01 a RF-06), se ha diseñado un modelo de datos relacional inicial orientado a PostgreSQL.
-‎
-‎### Entidades principales
-‎
-‎| Entidad | Campos principales |
-‎| :--- | :--- |
-‎| **EXCHANGE_RATE** | `id` (PK), `date` (date, UK), `rate_usd_ves` (numeric), `source` (varchar), `created_at` (timestamptz) |
-‎| **CONVERSION_RECORD** | `id` (PK), `rate_id` (FK), `direction` (text), `amount_input` (numeric), `amount_output` (numeric), `target_date` (date), `created_at` (timestamptz) |
-‎
-‎### Relaciones entre las entidades
-‎
-‎1. **EXCHANGE_RATE 1:N CONVERSION_RECORD:** Una tasa de cambio de referencia puede ser utilizada en múltiples registros de conversión realizados por los usuarios.
-‎
-‎### Diccionario de Claves
-‎
-‎- **PK (Identificador de tasa o conversión):** Identifica de forma única cada cotización (`EXCHANGE_RATE.id`) o cada cálculo guardado (`CONVERSION_RECORD.id`).
-‎- **FK (Referencia a la tasa aplicada):** Vincula cada cálculo de conversión (`CONVERSION_RECORD.rate_id`) con la cotización Bs/USD usada (`EXCHANGE_RATE.id`).
-‎- **UK (Fecha única de cotización):** Evita duplicar la tasa de cambio `rate_usd_ves` para una misma fecha (`rate_date`).
-‎
-‎### Diagrama Entidad-Relación (ER)
-‎
-‎```mermaid
-‎erDiagram
-‎    EXCHANGE_RATE {
-‎        int id PK
-‎        date date UK
-‎        numeric rate_usd_ves
-‎        string source
-‎        timestamptz created_at
-‎    }
-‎    CONVERSION_RECORD {
-‎        int id PK
-‎        int rate_id FK
-‎        string direction
-‎        numeric amount_input
-‎        numeric amount_output
-‎        date target_date
-‎        timestamptz created_at
-‎    }
-‎    EXCHANGE_RATE ||--o{ CONVERSION_RECORD : "aplica_en"
-‎
-‎EOF
-"
+```
+
+## 9. Reto técnico distintivo
+
+El reto técnico consiste en graficar series históricas de tasas (VES / USD) mediante HTML5 Canvas o SVG e implementar a mano búsqueda binaria sobre arreglos ordenados por fecha para consultar cotizaciones históricas en tiempo real sin congelar la interfaz. Se resolverá estructurando las tasas por fecha y verificando la precisión de los cálculos y la fluidez del renderizado.
+
+## 10. Riesgos y preguntas abiertas
+
+- Fallas o inconsistencias en la fuente de datos de tasas históricas.
+- Dificultades o bloqueos al procesar o graficar series amplias de datos en la interfaz.
+- Riesgo de errores de redondeo al calcular montos en bolívares y dólares con tipos flotantes.
+- Definir cómo se manejará la consulta de tasas cuando la fecha seleccionada no tenga registro publicado.
+- Determinar las validaciones requeridas para montos negativos, vacíos o no numéricos.
