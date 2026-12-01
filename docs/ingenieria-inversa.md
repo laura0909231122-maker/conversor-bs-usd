@@ -82,3 +82,11 @@
 | **Conversor** | ![Vista Conversor](evidencias/conversor-movil.jpg) |
 | **Histórico** | ![Vista Histórico](evidencias/historico-movil.jpg) |
 | **Comparador** | ![Vista Comparador](evidencias/comparador-movil.jpg) |
+
+### Comparación Visual: Sitio de Referencia vs. Recreación (`clon/`)
+
+| Vista | Sitio de Referencia | Recreación (`clon/`) |
+| :--- | :--- | :--- |
+| **Conversor** | ![Referencia Conversor](imagen-referencia/ref-conversor.jpg) | ![Recreación Conversor](evidencias/conversor-movil.jpg) |
+| **Histórico** | ![Referencia Histórico](imagen-referencia/ref-historico.jpg) | ![Recreación Histórico](evidencias/historico-movil.jpg) |
+| **Comparador** | ![Referencia Comparador](imagen-referencia/ref-comparador.jpg) | ![Recreación Comparador](evidencias/comparador-movil.jpg) |
