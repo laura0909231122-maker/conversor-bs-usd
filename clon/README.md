@@ -1,12 +1,16 @@
-# Sprint 1 · Ingeniería inversa
+# Conversor CB / USD — Recreación (Sprint 1)
 
-Aquí va tu recreación de 3 pantallas del sitio de referencia (historia H1.2), en
-**HTML, CSS y JavaScript puro**, sin TypeScript ni frameworks.
+Recreación web en **HTML, CSS y JavaScript puro** (sin TypeScript ni frameworks) del flujo de consulta y conversión de divisas **Bs / USD**, desarrollada como parte del **Sprint 1 · Ingeniería inversa**.
 
-1. Estudia el sitio con DevTools y documenta lo que encuentres en `docs/ingenieria-inversa.md`.
-2. Crea una página por pantalla: `index.html`, `listado.html`, `detalle.html`.
-3. Usa tu propia marca: nombre, logo, colores e imágenes tuyos.
-4. Verifica que se vea bien a 375 px (teléfono) y a 1280 px (computador).
-5. Para verla en vivo, abre esta carpeta con la extensión Live Server de VS Code.
+## Pantallas incluidas en `clon/`
 
-Desde el Sprint 2 el producto se construye en `src/` con TypeScript.
+* `index.html`: Convertidor principal con monto inicial en `1`, filtro de búsqueda/dirección y cálculo con tasa oficial en vivo (`ve.dolarapi.com`) y respaldo de referencia.
+* `historico.html`: Vista del comportamiento histórico reciente de la tasa.
+* `comparador.html`: Comparador de fuentes de referencia de tasa.
+* `style.css` y `main.js`: Estilos con identidad propia (paleta morada/rosada, títulos en negro y logo `CB / USD`) y lógica de interfaz.
+
+## Documentación y evidencias
+
+El análisis de ingeniería inversa, las mejoras implementadas y las capturas de referencia y recreación están en `docs/ingenieria-inversa.md` (con imágenes en `docs/imagen-referencia/` y `docs/evidencias/`).
+
+> Nota: A partir del Sprint 2 el producto se construye en `src/` con TypeScript.
