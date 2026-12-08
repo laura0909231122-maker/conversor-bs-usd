@@ -1,5 +1,5 @@
 import type pg from "pg";
-import type { ActualizarTasaInput, CrearTasaInput, TasaCambio } from "./rates.model.js";
+import type { ActualizarTasaInput, CrearTasaInput, TasaCambio } from "./rates.model.ts";
 
 // Repositorio con SQL escrito a mano y parametrizado ($1, $2...)
 export function createRatesRepository(db: pg.Pool | pg.Client) {

@@ -14,6 +14,15 @@ const pool = createPool(process.env.TEST_DATABASE_URL!);
 const app = createApp({ pool });
 
 beforeEach(async () => {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS currency_rates (
+      id SERIAL PRIMARY KEY,
+      source VARCHAR(50) NOT NULL,
+      rate NUMERIC(12, 4) NOT NULL,
+      rate_date TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
   await pool.query("TRUNCATE currency_rates RESTART IDENTITY CASCADE");
 });
 

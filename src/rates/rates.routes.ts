@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { actualizarTasaSchema, crearTasaSchema } from "./rates.model.js";
-import type { RatesRepository } from "./rates.repository.js";
+import { actualizarTasaSchema, crearTasaSchema } from "./rates.model.ts";
+import type { RatesRepository } from "./rates.repository.ts";
 
 // Rutas REST para tasas de cambio: listar, ver, crear, editar y borrar
 export function createRatesRouter(repo: RatesRepository) {
