@@ -85,3 +85,9 @@ flowchart LR
 ```
 
 Actualiza esta sección con las funcionalidades de tu producto (historia H2.1).
+
+## Funcionalidades del producto (Conversor Bs/USD)
+- **`src/rates/`**: Gestión y consulta de tasas de cambio Bs/USD (`rates.model.ts` y futuras rutas/repositorios de tasas).
+- **`src/conversions/`**: Cálculo y registro de conversiones entre Bolívares y Dólares (`conversions.model.ts` y futura API/historial de conversiones).
+- **`src/shared/`**: Utilidades, estructuras de datos y logger reutilizables sin dependencias hacia funcionalidades ni hacia `src/app`.
+- **`src/app/`**: Ensamblaje de la aplicación web y registro de rutas.
