@@ -21,3 +21,9 @@ export interface TasaCambio {
 
 export type CrearTasaInput = z.infer<typeof crearTasaSchema>;
 export type ActualizarTasaInput = z.infer<typeof actualizarTasaSchema>;
+export interface ExchangeRate {
+  id: string;
+  source: string;
+  rate: number;
+  updatedAt: Date;
+}

@@ -113,3 +113,52 @@ El reto técnico consiste en graficar series históricas de tasas (VES / USD) me
 - Riesgo de errores de redondeo al calcular montos en bolívares y dólares con tipos flotantes.
 - Definir cómo se manejará la consulta de tasas cuando la fecha seleccionada no tenga registro publicado.
 - Determinar las validaciones requeridas para montos negativos, vacíos o no numéricos.
+
+## Modelo Entidad-Relación (H10.1)
+
+### Diagrama ER (Mermaid)
+
+```mermaid
+erDiagram
+    users ||--o{ conversion_logs : "realiza"
+    users ||--o{ user_favorite_rates : "guarda"
+    currency_rates ||--o{ user_favorite_rates : "es guardada por"
+    users ||--o{ favorite_pairs : "configura"
+
+    users {
+        uuid id PK
+        string email UK
+        string username
+        timestamp created_at
+    }
+
+    currency_rates {
+        uuid id PK
+        string source
+        decimal rate
+        timestamp rate_date
+        timestamp updated_at
+    }
+
+    conversion_logs {
+        uuid id PK
+        uuid user_id FK
+        decimal amount_bs
+        decimal amount_usd
+        decimal rate_used
+        timestamp created_at
+    }
+
+    favorite_pairs {
+        uuid id PK
+        uuid user_id FK
+        string base_currency
+        string target_currency
+        boolean is_active
+    }
+
+    user_favorite_rates {
+        uuid user_id FK, PK
+        uuid rate_id FK, PK
+        timestamp added_at
+    }
