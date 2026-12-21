@@ -1,7 +1,8 @@
 // Pruebas pendientes de tus estructuras de datos (épica E3).
 // Cuando implementes cada una, reemplaza `it.todo` por pruebas reales.
 // Criterio de H8.1: al menos 20 pruebas unitarias en verde al final del semestre.
-import { describe, it } from 'vitest';
+import { describe, it, expect } from 'vitest';
+import { Queue } from '../../src/shared/structures/queue.js';
 
 describe('DoublyLinkedList (H3.1)', () => {
   it.todo('append y prepend agregan al final y al inicio');
