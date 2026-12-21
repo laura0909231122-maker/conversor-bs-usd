@@ -10,9 +10,28 @@ describe('DoublyLinkedList (H3.1)', () => {
   it.todo('toArray recorre de inicio a fin');
 });
 
-describe('Queue (H3.3)', () => {
-  it.todo('dequeue devuelve en el mismo orden en que entraron (FIFO)');
-  it.todo('dequeue es O(1) con 100.000 elementos');
+describe("Queue (H3.3)", () => {
+  it("dequeue devuelve en el mismo orden en que entraron (FIFO)", () => {
+    const q = new Queue<string>();
+    q.enqueue("a");
+    q.enqueue("b");
+    q.enqueue("c");
+    expect(q.peek()).toBe("a");
+    expect(q.dequeue()).toBe("a");
+    expect(q.dequeue()).toBe("b");
+    expect(q.size).toBe(1);
+  });
+
+  it("dequeue es O(1) con 100.000 elementos", () => {
+    const q = new Queue<number>();
+    for (let i = 0; i < 100_000; i++) q.enqueue(i);
+    const t0 = performance.now();
+    for (let i = 0; i < 100_000; i++) {
+      if (q.dequeue() !== i) throw new Error("Orden FIFO roto");
+    }
+    expect(performance.now() - t0).toBeLessThan(250);
+    expect(q.size).toBe(0);
+  });
 });
 
 describe('HashTable (H3.4)', () => {
