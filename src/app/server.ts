@@ -5,14 +5,20 @@ import { loadConfig } from '../shared/config.ts';
 import { createPool } from '../shared/db.ts';
 import { createApp } from './create-app.ts';
 import { logger } from '../shared/logger.ts';
-import { openOperationLog, type OperationLog } from '../shared/operation-log.js';
+import { openOperationLog, type OperationLog } from '../shared/operation-log.ts';
 
 const config = loadConfig();
 const pool = createPool(config.databaseUrl);
 const app = createApp({ pool });
 
 let operationLog: OperationLog | undefined;
-void openOperationLog('data/operaciones.log').then((log) => { operationLog = log; }).catch((err) => { logger.error(`No se pudo abrir operation-log: ${String(err)}`); });
+void openOperationLog('data/operaciones.log')
+  .then((log) => {
+    operationLog = log;
+  })
+  .catch((err) => {
+    logger.error(`No se pudo abrir operation-log: ${String(err)}`);
+  });
 
 const server = app.listen(config.port, () => {
   logger.info(`API escuchando en http://localhost:${config.port}`);
@@ -33,8 +39,14 @@ function shutdown(signal: NodeJS.Signals): void {
   // (por ejemplo, el log de operaciones de H5.2) antes de terminar.
 
   server.close(async (error) => {
-    if (operationLog) { try { await operationLog.close(); } catch (err) { logger.error(`Error cerrando operation-log: ${String(err)}`); } }
-        await pool.end();
+    if (operationLog) {
+      try {
+        await operationLog.close();
+      } catch (err) {
+        logger.error(`Error cerrando operation-log: ${String(err)}`);
+      }
+    }
+    await pool.end();
     logger.info('Cierre limpio: conexiones y servidor cerrados.');
     process.exit(error ? 1 : 0);
   });
