@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DoublyLinkedList } from '../../src/shared/structures/linked-list.js';
+import { Queue } from '../../src/shared/structures/queue.js';
 import { HashTable } from '../../src/shared/structures/hash-table.js';
 
 // Pruebas unitarias de las estructuras de datos (épica E3).
@@ -31,6 +32,30 @@ describe('DoublyLinkedList (H3.1)', () => {
     list.prepend(1);
     list.append(3);
     expect(list.toArray()).toEqual([1, 2, 3]);
+  });
+});
+
+describe('Queue (H3.3)', () => {
+  it('dequeue devuelve en el mismo orden en que entraron (FIFO)', () => {
+    const q = new Queue<string>();
+    q.enqueue('a');
+    q.enqueue('b');
+    q.enqueue('c');
+    expect(q.peek()).toBe('a');
+    expect(q.dequeue()).toBe('a');
+    expect(q.dequeue()).toBe('b');
+    expect(q.size).toBe(1);
+  });
+
+  it('dequeue es O(1) con 100.000 elementos', () => {
+    const q = new Queue<number>();
+    for (let i = 0; i < 100_000; i++) q.enqueue(i);
+    const t0 = performance.now();
+    for (let i = 0; i < 100_000; i++) {
+      if (q.dequeue() !== i) throw new Error('Orden FIFO roto');
+    }
+    expect(performance.now() - t0).toBeLessThan(250);
+    expect(q.size).toBe(0);
   });
 });
 
