@@ -2,9 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { DoublyLinkedList } from '../../src/shared/structures/linked-list.js';
 import { HashTable } from '../../src/shared/structures/hash-table.js';
 
-// Pruebas unitarias de las estructuras de datos (épica E3).
-// Criterio de H8.1: al menos 20 pruebas unitarias en verde al final del semestre.
-
 describe('DoublyLinkedList (H3.1)', () => {
   it('append y prepend agregan al final y al inicio', () => {
     const list = new DoublyLinkedList<string>();
